@@ -23,3 +23,10 @@ footer .social-links a:hover{background:#303367;border-color:#aeb9dc;text-decora
 .social-links svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 .social-links svg[fill=none]{fill:none}
 @media(prefers-reduced-motion:reduce){footer .social-links a{transition:none}}
+
+.school-map-section{padding:clamp(40px,5vw,75px) 0;background:var(--paper);border-top:1px solid var(--line)}
+.map-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.map-heading p{margin:10px 0 0}
+.map-frame{overflow:hidden;border:1px solid #c5cde0;border-radius:18px;box-shadow:0 10px 25px #17174616;background:#e3e7f1}
+.map-frame iframe{display:block;width:100%;height:clamp(320px,38vw,480px);border:0}
+@media(max-width:780px){.map-heading{align-items:start;flex-direction:column}.map-frame iframe{height:340px}}
