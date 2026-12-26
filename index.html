@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171746"><meta name="description" content="Discover The Childville School, a Lagos learning community established in 1981.">
-<title>Home | The Childville School</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="home.css"><script src="home.js" defer></script></head>
+<title>Home | The Childville School</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="motion.css"><script src="home.js" defer></script></head>
 <body><div class="topbar"><div class="wrap"><span>Ogudu GRA, Lagos, Nigeria</span><a href="mailto:info@thechildville.com">info@thechildville.com ↗</a></div></div>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.svg" alt="The Childville crest"><span><span class="brand-name">The Childville</span><span class="brand-tag">SCHOOL · LAGOS</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><a class="btn" href="contact.html">Enquire ↗</a></div></header>
 <main class="home-page">
-  <section class="home-hero" aria-label="School highlights" aria-roledescription="carousel">
+  <section class="home-hero" aria-label="Welcome to Childville">
     <div class="wrap home-hero-grid">
       <div class="hero-content">
         <div class="home-slide" data-slide="0">
@@ -14,24 +14,23 @@
           <p class="lead">Welcome to The Childville School, a Lagos learning community nurturing curiosity, character and academic excellence.</p>
           <div class="actions"><a class="btn" href="academics.html">Explore academics ↗</a><a class="btn secondary" href="about.html">Discover Childville →</a></div>
         </div>
-        <div class="home-slide" data-slide="1" hidden>
-          <div class="eyebrow"><i class="dot"></i> SCHOOL LIFE</div>
-          <h2>Learning through<br><em>participation.</em></h2>
-          <p class="lead">Explore the learning journey at Childville, from early years discovery to the confidence of secondary school.</p>
-          <div class="actions"><a class="btn" href="academics.html">Explore learning stages ↗</a><a class="btn secondary" href="admissions.html">Admissions →</a></div>
-        </div>
+
       </div>
-      <div class="hero-media">
-        <div class="media-frame">
-          <div class="media-slide" data-media="0"><img src="childville-pupils.jpg" alt="Childville pupils in uniform marching together" fetchpriority="high"><a class="media-caption" href="https://www.instagram.com/thechildvilleschool/p/C8CRXfloT58/" target="_blank" rel="noopener">School archive · The Childville School ↗</a></div>
-          <div class="media-slide portrait" data-media="1" hidden><img src="childville-chess.jpg" alt="Participants shake hands across a chessboard at a school chess event"><a class="media-caption" href="https://www.instagram.com/thechildvilleschool/reel/C4tDr-kILtj/" target="_blank" rel="noopener">Chess event · The Childville School ↗</a></div>
-        </div>
+      <div class="school-gallery" aria-label="School photo gallery" aria-roledescription="carousel">
+        <figure data-photo="0">
+          <img src="childville-school-event.jpg" alt="Childville pupils in navy blazers and ties with adults at a school event" fetchpriority="high">
+          <figcaption>School event · <a href="https://www.facebook.com/photo.php?fbid=714914200286022" target="_blank" rel="noopener">The Childville School ↗</a></figcaption>
+        </figure>
+        <figure data-photo="1" hidden>
+          <img src="childville-uniform-group.jpg" alt="Childville pupils in school blazers and ties seated alongside an adult">
+          <figcaption>School gathering · <a href="https://www.facebook.com/photo.php?fbid=718940856550023" target="_blank" rel="noopener">The Childville School ↗</a></figcaption>
+        </figure>
         <div class="heritage-badge"><span aria-hidden="true">✳</span><div><small>ESTABLISHED</small><strong>1981</strong></div></div>
         <div class="carousel-controls" hidden>
           <div class="slide-count"><span id="current-slide">01</span><i></i><span>02</span></div>
-          <div class="slide-dots"><button type="button" data-go="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-go="1" aria-label="Show slide 2"></button></div>
-          <div class="slide-arrows"><button type="button" id="slide-prev" aria-label="Previous slide">←</button><button type="button" id="slide-next" aria-label="Next slide">→</button></div>
-          <button type="button" class="pause-button" id="slide-pause" aria-label="Pause automatic slideshow">Ⅱ</button>
+          <div class="slide-dots"><button type="button" data-go="0" aria-label="Show school event" aria-current="true"></button><button type="button" data-go="1" aria-label="Show school gathering"></button></div>
+          <div class="slide-arrows"><button type="button" id="slide-prev" aria-label="Previous photo">←</button><button type="button" id="slide-next" aria-label="Next photo">→</button></div>
+          <button type="button" class="pause-button" id="motion-toggle" aria-label="Pause animations">Ⅱ</button>
         </div>
       </div>
     </div>

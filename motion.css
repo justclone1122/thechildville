@@ -1,0 +1,24 @@
+.home-hero{position:relative;isolation:isolate}
+.home-hero::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 35%,#b9c9f066,transparent 32%),radial-gradient(ellipse at 20% 70%,#f8dce45c,transparent 30%);animation:hero-light 16s ease-in-out infinite alternate}
+@keyframes hero-light{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(4%,3%) scale(1.08)}}
+.home-hero-grid{grid-template-columns:.9fr 1.1fr}
+.home-slide{animation:none}
+.home-slide .eyebrow,.home-slide h1,.home-slide .lead,.home-slide .actions{animation:rise-in .75s cubic-bezier(.2,.75,.25,1) both}
+.home-slide h1{animation-delay:.1s}.home-slide .lead{animation-delay:.22s}.home-slide .actions{animation-delay:.34s}
+@keyframes rise-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.school-gallery{position:relative;min-width:0;padding:10px 0 0 10px;animation:gallery-in .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes gallery-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+.school-gallery::before{content:"";position:absolute;inset:0 12px 48px 0;border:1px solid #a9b5d5;border-radius:20px 20px 52px 20px;pointer-events:none}
+.school-gallery figure{position:relative;margin:0;overflow:hidden;border-radius:18px 18px 48px 18px;background:var(--navy);box-shadow:0 15px 34px #17174628;aspect-ratio:1.55}
+.school-gallery figure[hidden]{display:none!important}
+.school-gallery figure img{width:100%;height:100%;display:block;object-fit:cover;animation:photo-enter .75s ease both}
+@keyframes photo-enter{from{opacity:.35;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+.school-gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:32px 16px 12px;background:linear-gradient(transparent,#101233bb);color:white;font-size:12px;font-weight:700}
+.school-gallery figcaption a{text-decoration:underline;text-underline-offset:3px}
+.school-gallery .heritage-badge{position:absolute;top:-10px;right:12px;left:auto;bottom:auto;z-index:2;animation:badge-float 3.8s ease-in-out infinite}
+@keyframes badge-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.school-gallery .carousel-controls{margin:14px 0 0}
+.motion-paused .school-gallery .heritage-badge,.motion-paused .home-hero::before{animation-play-state:paused}
+.home-hero .btn:hover{transform:translateY(-3px);box-shadow:0 7px 16px #17174622}
+@media(max-width:780px){.home-hero-grid{grid-template-columns:1fr}.school-gallery{padding-left:5px}.school-gallery .heritage-badge{right:8px;top:-8px}}
+@media(prefers-reduced-motion:reduce){.home-hero::before,.home-slide *,.school-gallery,.school-gallery *{animation:none!important}.school-gallery *{transition:none!important}}

@@ -1,47 +1,45 @@
 (() => {
   const hero = document.querySelector('.home-hero');
   if (!hero) return;
-  const slides = [...hero.querySelectorAll('[data-slide]')];
-  const photos = [...hero.querySelectorAll('[data-media]')];
-  const dots = [...hero.querySelectorAll('[data-go]')];
-  const controls = hero.querySelector('.carousel-controls');
-  const pause = hero.querySelector('#slide-pause');
+  const gallery = hero.querySelector('.school-gallery');
+  const photos = [...gallery.querySelectorAll('[data-photo]')];
+  const dots = [...gallery.querySelectorAll('[data-go]')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, timer, paused = reduced.matches, hovering = false, focused = false;
+  const toggle = gallery.querySelector('#motion-toggle');
+  let index = 0, timer, paused = reduced.matches, hover = false, focus = false;
   function schedule() {
     clearTimeout(timer);
-    if (!paused && !hovering && !focused && !document.hidden) {
-      timer = setTimeout(() => { show(index + 1); schedule(); }, 9000);
-    }
+    if (!paused && !hover && !focus && !document.hidden)
+      timer = setTimeout(() => { show(index + 1); schedule(); }, 10000);
   }
-  function show(next) {
-    index = (next + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== index; });
-    photos.forEach((photo, i) => { photo.hidden = i !== index; });
-    dots.forEach((dot, i) => {
-      if (i === index) dot.setAttribute('aria-current', 'true');
+  function show(n) {
+    index = (n + photos.length) % photos.length;
+    photos.forEach((photo,i) => { photo.hidden = i !== index; });
+    dots.forEach((dot,i) => {
+      if (i === index) dot.setAttribute('aria-current','true');
       else dot.removeAttribute('aria-current');
     });
-    hero.querySelector('#current-slide').textContent = String(index + 1).padStart(2, '0');
+    gallery.querySelector('#current-slide').textContent = String(index+1).padStart(2,'0');
   }
-  function move(next) { show(next); schedule(); }
-  function updatePause() {
-    pause.textContent = paused ? '▶' : 'Ⅱ';
-    pause.setAttribute('aria-label', paused ? 'Play automatic slideshow' : 'Pause automatic slideshow');
+  function move(n) { show(n); schedule(); }
+  function updateMotion() {
+    document.documentElement.classList.toggle('motion-paused', paused);
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
     schedule();
   }
-  controls.hidden = false;
+  gallery.querySelector('.carousel-controls').hidden = false;
   dots.forEach(dot => dot.addEventListener('click', () => move(Number(dot.dataset.go))));
-  hero.querySelector('#slide-prev').addEventListener('click', () => move(index - 1));
-  hero.querySelector('#slide-next').addEventListener('click', () => move(index + 1));
-  pause.addEventListener('click', () => { paused = !paused; updatePause(); });
-  hero.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-  hero.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-  hero.addEventListener('focusin', () => { focused = true; schedule(); });
-  hero.addEventListener('focusout', event => { if (!hero.contains(event.relatedTarget)) { focused = false; schedule(); } });
+  gallery.querySelector('#slide-prev').addEventListener('click', () => move(index-1));
+  gallery.querySelector('#slide-next').addEventListener('click', () => move(index+1));
+  toggle.addEventListener('click', () => { paused = !paused; updateMotion(); });
+  gallery.addEventListener('mouseenter', () => { hover = true; schedule(); });
+  gallery.addEventListener('mouseleave', () => { hover = false; schedule(); });
+  gallery.addEventListener('focusin', () => { focus = true; schedule(); });
+  gallery.addEventListener('focusout', e => { if (!gallery.contains(e.relatedTarget)) { focus = false; schedule(); } });
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', () => { paused = reduced.matches; updatePause(); });
-  updatePause();
+  reduced.addEventListener('change', () => { paused = reduced.matches; updateMotion(); });
+  updateMotion();
   const tablist = document.querySelector('.programme-tabs');
   const tabs = [...tablist.querySelectorAll('[role=tab]')];
   const panels = [...document.querySelectorAll('.programme-panel')];
