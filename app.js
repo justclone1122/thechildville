@@ -1,11 +1,14 @@
-const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('nav');
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#navigation');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('a').forEach(x=>x.classList.toggle('active',x===a))}));
-const enquiry=document.querySelector('#enquiry'),program=document.querySelector('#program-dialog'),form=document.querySelector('#enquiry-form');
-function openEnquiry(level){if(level)form.elements.programme.value=level;enquiry.showModal()}
-document.querySelectorAll('[data-enquiry]').forEach(b=>b.addEventListener('click',()=>openEnquiry()));
-const descriptions={Nursery:'The nursery years introduce children to learning through play, exploration and caring relationships. Contact the school for age requirements and availability.',Primary:'The primary programme helps pupils build academic foundations, curiosity and social confidence. Contact the school for details of the curriculum and entry process.',Secondary:'The secondary programme supports academic progress and personal development as pupils prepare for their next steps. Contact the school for entry information.'};
-document.querySelectorAll('[data-program]').forEach(b=>b.addEventListener('click',()=>{const level=b.dataset.program;document.querySelector('#program-title').textContent=level;document.querySelector('#program-description').textContent=descriptions[level];program.dataset.level=level;program.showModal()}));
-document.querySelector('#program-enquire').addEventListener('click',()=>{program.close();openEnquiry(program.dataset.level)});
-document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const subject='Childville enquiry — '+f.get('programme');const body='Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nProgramme: '+f.get('programme')+'\n\n'+f.get('message');window.location.href='mailto:info@thechildville.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
+const form=document.querySelector('#contact-form');
+if(form){const programme=new URLSearchParams(location.search).get('programme');if(programme&&['Nursery','Primary','Secondary'].includes(programme))form.elements.programme.value=programme;
+form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const subject='Childville enquiry — '+f.get('programme');const body='Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nProgramme: '+f.get('programme')+'\n\n'+f.get('message');location.href='mailto:info@thechildville.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)})}
+
+const load=document.querySelector('#load-instagram');
+if(load)load.addEventListener('click',()=>{
+ const quote=document.createElement('blockquote');quote.className='instagram-media';
+ quote.dataset.instgrmPermalink=load.dataset.url;quote.dataset.instgrmVersion='14';
+ const link=document.createElement('a');link.href=load.dataset.url;link.textContent='View this post on Instagram';quote.append(link);
+ document.querySelector('#instagram-embed').append(quote);load.hidden=true;
+ const script=document.createElement('script');script.async=true;script.src='https://www.instagram.com/embed.js';document.body.append(script);
+});
