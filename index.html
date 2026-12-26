@@ -1,14 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171746"><meta name="description" content="Discover The Childville School, a Lagos learning community established in 1981.">
-<title>Home | The Childville School</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<title>Home | The Childville School</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="home.css"><script src="home.js" defer></script></head>
 <body><div class="topbar"><div class="wrap"><span>Ogudu GRA, Lagos, Nigeria</span><a href="mailto:info@thechildville.com">info@thechildville.com ↗</a></div></div>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.svg" alt="The Childville crest"><span><span class="brand-name">The Childville</span><span class="brand-tag">SCHOOL · LAGOS</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><a class="btn" href="contact.html">Enquire ↗</a></div></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow"><i class="dot"></i> A TRADITION OF EXCELLENCE</span>
-<h1>Nurturing minds.<br><em>Building futures.</em></h1><p class="lead">Welcome to The Childville School, a Lagos learning community nurturing curiosity, character and academic excellence.</p>
-<div class="actions"><a class="btn" href="academics.html">Explore academics ↗</a><a class="btn secondary" href="about.html">Discover Childville →</a></div></div>
-<div class="hero-visual"><img src="classroom.jpg" alt="Illustrative classroom learning scene"><div class="badge"><span>✳</span><div><small>ESTABLISHED</small><b>1981</b></div></div><div class="caption">CLASSROOM LEARNING · ILLUSTRATIVE IMAGE</div></div></div></section>
-<section class="content"><div class="wrap"><div class="section-head"><div class="label"><i class="dot"></i> THE CHILDVILLE COMMUNITY</div><h2>Explore our school.</h2></div><div class="cards"><article class="card"><span class="number">01</span><h3>Our story</h3><p>Discover the history and values behind our family-centred school.</p><a class="inline-link" href="about.html">About Childville →</a></article><article class="card"><span class="number">02</span><h3>Academics</h3><p>Explore the journey from nursery through primary and secondary.</p><a class="inline-link" href="academics.html">View programmes →</a></article><article class="card"><span class="number">03</span><h3>Admissions</h3><p>Find out how to enquire about joining the school.</p><a class="inline-link" href="admissions.html">Admissions guide →</a></article></div></div></section>
-<section class="content soft"><div class="wrap notice"><h2>From the school blog</h2><p>Read practical guides for parents and learners.</p><a class="btn" href="blog.html">Visit the blog →</a></div></section></main>
+<main class="home-page">
+  <section class="home-hero" aria-label="School highlights" aria-roledescription="carousel">
+    <div class="wrap home-hero-grid">
+      <div class="hero-content">
+        <div class="home-slide" data-slide="0">
+          <div class="eyebrow"><i class="dot"></i> A TRADITION OF EXCELLENCE</div>
+          <h1>Nurturing minds.<br><em>Building futures.</em></h1>
+          <p class="lead">Welcome to The Childville School, a Lagos learning community nurturing curiosity, character and academic excellence.</p>
+          <div class="actions"><a class="btn" href="academics.html">Explore academics ↗</a><a class="btn secondary" href="about.html">Discover Childville →</a></div>
+        </div>
+        <div class="home-slide" data-slide="1" hidden>
+          <div class="eyebrow"><i class="dot"></i> SCHOOL LIFE</div>
+          <h2>Learning through<br><em>participation.</em></h2>
+          <p class="lead">Explore the learning journey at Childville, from early years discovery to the confidence of secondary school.</p>
+          <div class="actions"><a class="btn" href="academics.html">Explore learning stages ↗</a><a class="btn secondary" href="admissions.html">Admissions →</a></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="media-frame">
+          <div class="media-slide" data-media="0"><img src="childville-pupils.jpg" alt="Childville pupils in uniform marching together" fetchpriority="high"><a class="media-caption" href="https://www.instagram.com/thechildvilleschool/p/C8CRXfloT58/" target="_blank" rel="noopener">School archive · The Childville School ↗</a></div>
+          <div class="media-slide portrait" data-media="1" hidden><img src="childville-chess.jpg" alt="Participants shake hands across a chessboard at a school chess event"><a class="media-caption" href="https://www.instagram.com/thechildvilleschool/reel/C4tDr-kILtj/" target="_blank" rel="noopener">Chess event · The Childville School ↗</a></div>
+        </div>
+        <div class="heritage-badge"><span aria-hidden="true">✳</span><div><small>ESTABLISHED</small><strong>1981</strong></div></div>
+        <div class="carousel-controls" hidden>
+          <div class="slide-count"><span id="current-slide">01</span><i></i><span>02</span></div>
+          <div class="slide-dots"><button type="button" data-go="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-go="1" aria-label="Show slide 2"></button></div>
+          <div class="slide-arrows"><button type="button" id="slide-prev" aria-label="Previous slide">←</button><button type="button" id="slide-next" aria-label="Next slide">→</button></div>
+          <button type="button" class="pause-button" id="slide-pause" aria-label="Pause automatic slideshow">Ⅱ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="home-intro wrap" data-reveal>
+    <div><div class="label"><i class="dot"></i> THE CHILDVILLE STORY</div><h2>A school with a<br><em>family spirit.</em></h2></div>
+    <div><p>Founded in Lagos in 1981, Childville supports learners from nursery through secondary school. Our approach values academic growth, character and close relationships with families.</p><a class="inline-link" href="about.html">Get to know us →</a></div>
+  </section>
+  <section class="home-programmes"><div class="wrap" data-reveal>
+    <div class="label"><i class="dot"></i> OUR ACADEMICS</div><h2>Explore learning stages.</h2>
+    <div class="programme-tabs" role="tablist" aria-label="Learning stages" hidden>
+      <button type="button" role="tab" id="tab-nursery" aria-controls="panel-nursery" aria-selected="true" tabindex="0">Nursery</button>
+      <button type="button" role="tab" id="tab-primary" aria-controls="panel-primary" aria-selected="false" tabindex="-1">Primary</button>
+      <button type="button" role="tab" id="tab-secondary" aria-controls="panel-secondary" aria-selected="false" tabindex="-1">Secondary</button>
+    </div>
+    <div class="programme-panel" role="tabpanel" id="panel-nursery" aria-labelledby="tab-nursery"><span class="stage-number">01</span><div><h3>Nursery</h3><p>Play, discovery and supportive routines help children build a confident foundation for learning.</p><a class="inline-link" href="contact.html?programme=Nursery">Enquire about nursery →</a></div></div>
+    <div class="programme-panel" role="tabpanel" id="panel-primary" aria-labelledby="tab-primary"><span class="stage-number">02</span><div><h3>Primary</h3><p>Pupils build academic foundations while developing creativity, communication and social confidence.</p><a class="inline-link" href="contact.html?programme=Primary">Enquire about primary →</a></div></div>
+    <div class="programme-panel" role="tabpanel" id="panel-secondary" aria-labelledby="tab-secondary"><span class="stage-number">03</span><div><h3>Secondary</h3><p>Students develop independent thinking, character and confidence as they prepare for their next steps.</p><a class="inline-link" href="contact.html?programme=Secondary">Enquire about secondary →</a></div></div>
+    <p><a class="inline-link" href="academics.html">View all academics →</a></p>
+  </div></section>
+  <section class="home-stories wrap" data-reveal>
+    <div class="stories-heading"><div><div class="label"><i class="dot"></i> THE SCHOOL BLOG</div><h2>Stories from Childville.</h2></div><a class="btn secondary" href="blog.html">All blog posts →</a></div>
+    <div class="cards story-cards">
+      <article class="card story-card"><time datetime="2026-09-22">22 September 2026</time><h3>Entrance preparation and school placements</h3><a class="inline-link" href="instagram-exam-preparation.html">Read post →</a></article>
+      <article class="card story-card"><time datetime="2026-09-11">11 September 2026</time><h3>Virtual learning for families</h3><a class="inline-link" href="instagram-virtual-learning.html">Read post →</a></article>
+      <article class="card story-card"><time datetime="2026-07-13">13 July 2026</time><h3>Summer diction club feature</h3><a class="inline-link" href="instagram-summer-learning.html">Read post →</a></article>
+    </div>
+  </section>
+  <section class="home-contact"><div class="wrap" data-reveal><div><div class="label"><i class="dot"></i> ADMISSIONS</div><h2>Begin your Childville journey.</h2><p>Ask about entry requirements and programme availability.</p></div><a class="btn" href="contact.html">Make an enquiry ↗</a></div></section>
+</main>
+
 <footer><div class="wrap footer-grid"><div><a class="brand" href="index.html"><img src="logo.svg" alt="The Childville crest"><span><span class="brand-name">The Childville</span><span class="brand-tag">SCHOOL · LAGOS</span></span></a><p>A tradition of excellence since 1981.</p></div><div><h3>Explore</h3><a href="about.html">About</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div><div><h3>Contact</h3><p>8/10 Bola Sonoiki Avenue,<br>Ramat, Ogudu GRA, Lagos, Nigeria</p><a href="mailto:info@thechildville.com">info@thechildville.com</a></div></div>
-<div class="wrap fine"><span>The Childville School · Lagos</span><span>Classroom photography is illustrative.</span></div></footer></body></html>
+<div class="wrap fine"><span>The Childville School · Lagos</span><span>The Childville School · Lagos, Nigeria</span></div></footer></body></html>
