@@ -120,3 +120,9 @@ footer .social-links a:hover { background:#285263; }
 .map-preview:hover .map-preview-caption { text-decoration:underline; }
 .map-preview:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 @media(max-width:600px) { .map-preview .map-frame iframe { height:155px; } }
+
+.blog-photo-card { overflow:hidden; }
+.blog-card-image { display:block; width:100%; margin-bottom:16px; }
+.blog-card-image img { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:6px; }
+.blog-story { max-width:800px; margin:auto; }
+.story-photo { display:block; width:100%; max-height:600px; object-fit:contain; background:var(--paper); border-radius:8px; margin:8px 0 22px; }
